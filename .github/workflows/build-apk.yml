@@ -20,6 +20,8 @@ jobs:
           npm install
           npx expo install react-native-webview expo-build-properties
           npm install react-native-record-screen @react-native-camera-roll/camera-roll
+          perl -pi -e 's/(?<![.\w])currentActivity\b/reactApplicationContext.currentActivity/g' node_modules/react-native-record-screen/android/src/main/java/com/recordscreen/RecordScreenModule.kt
+          grep -n "currentActivity" node_modules/react-native-record-screen/android/src/main/java/com/recordscreen/RecordScreenModule.kt
           node -e "
           const fs=require('fs');const j=JSON.parse(fs.readFileSync('app.json'));
           j.expo.name='StudyRecorder';j.expo.slug='study-recorder';
